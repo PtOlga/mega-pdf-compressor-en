@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mega-pdf-compressor
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ILOVEPDF_PUBLIC_KEY
+        sync: false
+      - key: ILOVEPDF_SECRET_KEY
+        sync: false
+      - key: PORT
+        value: 10000
+    healthCheckPath: /health

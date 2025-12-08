@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>MEGA PDF Compressor — Локально и в облаке</title>
+  <title>MEGA PDF Compressor — Local and Cloud</title>
 	  <style>
     * {
       margin: 0;
@@ -167,7 +167,7 @@
     }
 
     .home-button:hover::after {
-      content: 'На главную';
+      content: 'Back to Home';
       position: absolute;
       left: 0;
       top: 50px;
@@ -649,25 +649,25 @@
       <span>📦</span>
       MEGA PDF Compressor
     </h1>
-    <p>Сжимайте PDF-файлы локально или в облаке MEGA</p>
+    <p>Compress PDF files locally or in MEGA cloud</p>
   </div>
 
   <!-- Step 0: Mode Selection -->
   <div class="card" id="modeCard">
     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
       <h2 style="margin: 0; color: var(--text-primary); font-size: 1.5rem;">
-        Где находятся ваши файлы?
+        Where are your files located?
       </h2>
-      
+
       <div class="mode-switcher">
         <div class="mode-option active" id="localMode" onclick="selectMode('local')">
           <span class="icon">💻</span>
-          <span class="title">Этот компьютер</span>
+          <span class="title">This Computer</span>
         </div>
-        
+
         <div class="mode-option" id="cloudMode" onclick="selectMode('cloud')">
           <span class="icon">☁️</span>
-          <span class="title">Облако MEGA</span>
+          <span class="title">MEGA Cloud</span>
         </div>
       </div>
     </div>
@@ -679,8 +679,8 @@
         <line x1="12" y1="8" x2="12.01" y2="8"></line>
       </svg>
       <div>
-        <strong>Локальный режим:</strong> Выбирайте папки на вашем компьютере через стандартные диалоги. 
-        Поддерживается в Chrome и Edge. PDF отправляются на сервер только для сжатия.
+        <strong>Local mode:</strong> Select folders on your computer through standard dialogs.
+        Supported in Chrome and Edge. PDFs are sent to the server only for compression.
       </div>
     </div>
 
@@ -689,33 +689,33 @@
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
       </svg>
       <div>
-        <strong>Облачный режим:</strong> Войдите в MEGA и работайте с файлами прямо в облаке. 
-        Ваши данные обрабатываются только в браузере и не передаются на сервер.
+        <strong>Cloud mode:</strong> Log in to MEGA and work with files directly in the cloud.
+        Your data is processed only in the browser and is not sent to the server.
       </div>
     </div>
 
     <button class="btn btn-full" onclick="confirmMode()" style="margin-top: 1.5rem;">
-      Продолжить
+      Continue
     </button>
   </div>
 
   <!-- Step Indicator (hidden initially) -->
   <div class="step-indicator-wrapper hidden" id="stepIndicatorWrapper">
-    <button class="home-button" onclick="goHome()" title="Вернуться к выбору режима">
+    <button class="home-button" onclick="goHome()" title="Return to mode selection">
       🏠
     </button>
     <div class="step-indicator" id="stepIndicator">
       <div class="step active" id="step1">
         <div class="step-number">1</div>
-        <div class="step-label" id="step1Label">Вход / Выбор</div>
+        <div class="step-label" id="step1Label">Login / Select</div>
       </div>
       <div class="step" id="step2">
         <div class="step-number">2</div>
-        <div class="step-label">Выбор папок</div>
+        <div class="step-label">Select Folders</div>
       </div>
       <div class="step" id="step3">
         <div class="step-number">3</div>
-        <div class="step-label">Сжатие файлов</div>
+        <div class="step-label">Compress Files</div>
       </div>
     </div>
   </div>
@@ -730,8 +730,8 @@
           <line x1="12" y1="17" x2="12.01" y2="17"></line>
         </svg>
         <div>
-          <strong>Требуется Chrome или Edge:</strong> File System Access API не поддерживается в Firefox и Safari. 
-          Используйте Chrome или Edge для полной функциональности.
+          <strong>Chrome or Edge required:</strong> File System Access API is not supported in Firefox and Safari.
+          Use Chrome or Edge for full functionality.
         </div>
       </div>
 
@@ -739,17 +739,17 @@
       <div class="folder-selector">
         <div class="folder-selector-header">
           <div class="folder-icon source">📁</div>
-          <h3>Исходная папка</h3>
+          <h3>Source Folder</h3>
         </div>
         <div class="folder-selector-row">
           <div class="input-group">
-            <label>Папка с оригинальными PDF</label>
+            <label>Folder with original PDFs</label>
             <div class="local-folder-path" id="localSourcePath">
-              Нажмите "Выбрать" для выбора папки
+              Click "Select" to choose a folder
             </div>
           </div>
           <button class="btn btn-secondary" onclick="selectLocalFolder('source')">
-            Выбрать
+            Select
           </button>
         </div>
         <div id="localSourceInfo" class="folder-info hidden"></div>
@@ -759,17 +759,17 @@
       <div class="folder-selector">
         <div class="folder-selector-header">
           <div class="folder-icon processed">💾</div>
-          <h3>Папка для сжатых файлов</h3>
+          <h3>Compressed Files Folder</h3>
         </div>
         <div class="folder-selector-row">
           <div class="input-group">
-            <label>Куда сохранить сжатые PDF</label>
+            <label>Where to save compressed PDFs</label>
             <div class="local-folder-path" id="localProcessedPath">
-              Нажмите "Выбрать" для выбора папки
+              Click "Select" to choose a folder
             </div>
           </div>
           <button class="btn btn-secondary" onclick="selectLocalFolder('processed')">
-            Выбрать
+            Select
           </button>
         </div>
         <div id="localProcessedInfo" class="folder-info hidden"></div>
@@ -779,17 +779,17 @@
       <div class="folder-selector">
         <div class="folder-selector-header">
           <div class="folder-icon backup">🗄️</div>
-          <h3>Папка для бэкапа</h3>
+          <h3>Backup Folder</h3>
         </div>
         <div class="folder-selector-row">
           <div class="input-group">
-            <label>Куда переместить оригиналы</label>
+            <label>Where to move originals</label>
             <div class="local-folder-path" id="localBackupPath">
-              Нажмите "Выбрать" для выбора папки
+              Click "Select" to choose a folder
             </div>
           </div>
           <button class="btn btn-secondary" onclick="selectLocalFolder('backup')">
-            Выбрать
+            Select
           </button>
         </div>
         <div id="localBackupInfo" class="folder-info hidden"></div>
@@ -804,7 +804,7 @@
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" y1="15" x2="12" y2="3"></line>
         </svg>
-        Сжать все PDF и сохранить
+        Compress all PDFs and save
       </button>
       <div id="progressBarLocal" class="progress-bar hidden">
         <div id="progressFillLocal" class="progress-fill" style="width: 0%"></div>
@@ -817,19 +817,19 @@
 	    <!-- Login Form -->
 	    <div id="loginForm" class="card">
 	      <div class="input-group">
-	        <label for="emailInput">Email от MEGA</label>
+	        <label for="emailInput">MEGA Email</label>
 	        <input type="email" id="emailInput" placeholder="your.email@example.com" class="input">
 	      </div>
-	
+
 	      <div class="input-group">
-	        <label for="passwordInput">Пароль</label>
+	        <label for="passwordInput">Password</label>
 	        <div class="password-wrapper">
 	          <input type="password" id="passwordInput" placeholder="••••••••" class="input">
 	          <button
 	            type="button"
 	            id="togglePasswordBtn"
 	            class="password-toggle"
-	            aria-label="Показать пароль"
+	            aria-label="Show password"
 	            onclick="togglePasswordVisibility()"
 	          >
 	            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -845,7 +845,7 @@
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
-        Войти в MEGA
+        Log in to MEGA
       </button>
 
       <div class="info-box" style="margin-top: 1rem;">
@@ -853,8 +853,8 @@
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
         </svg>
         <div>
-          <strong>Безопасность:</strong> Ваши данные обрабатываются только в браузере и не отправляются на сервер. 
-          Все операции с MEGA выполняются локально.
+          <strong>Security:</strong> Your data is processed only in the browser and is not sent to the server.
+          All MEGA operations are performed locally.
         </div>
       </div>
     </div>
@@ -866,15 +866,15 @@
         <div class="folder-selector">
           <div class="folder-selector-header">
             <div class="folder-icon source">📁</div>
-            <h3>Исходная папка</h3>
+            <h3>Source Folder</h3>
           </div>
           <div class="folder-selector-row">
             <div class="input-group">
-              <label for="sourceFolderList">Папка с оригинальными PDF</label>
+              <label for="sourceFolderList">Folder with original PDFs</label>
               <select id="sourceFolderList" class="input"></select>
             </div>
             <button class="btn btn-secondary" onclick="selectCloudFolder('source')">
-              Выбрать
+              Select
             </button>
           </div>
           <div id="cloudSourceInfo" class="folder-info hidden"></div>
@@ -884,15 +884,15 @@
         <div class="folder-selector">
           <div class="folder-selector-header">
             <div class="folder-icon processed">💾</div>
-            <h3>Папка для сжатых файлов</h3>
+            <h3>Compressed Files Folder</h3>
           </div>
           <div class="folder-selector-row">
             <div class="input-group">
-              <label for="processedFolderList">Куда сохранить сжатые PDF</label>
+              <label for="processedFolderList">Where to save compressed PDFs</label>
               <select id="processedFolderList" class="input"></select>
             </div>
             <button class="btn btn-secondary" onclick="selectCloudFolder('processed')">
-              Выбрать
+              Select
             </button>
           </div>
           <div id="cloudProcessedInfo" class="folder-info hidden"></div>
@@ -902,15 +902,15 @@
         <div class="folder-selector">
           <div class="folder-selector-header">
             <div class="folder-icon backup">🗄️</div>
-            <h3>Папка для бэкапа</h3>
+            <h3>Backup Folder</h3>
           </div>
           <div class="folder-selector-row">
             <div class="input-group">
-              <label for="backupFolderList">Куда переместить оригиналы</label>
+              <label for="backupFolderList">Where to move originals</label>
               <select id="backupFolderList" class="input"></select>
             </div>
             <button class="btn btn-secondary" onclick="selectCloudFolder('backup')">
-              Выбрать
+              Select
             </button>
           </div>
           <div id="cloudBackupInfo" class="folder-info hidden"></div>
@@ -925,7 +925,7 @@
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          Сжать все PDF и сохранить в MEGA
+          Compress all PDFs and save to MEGA
         </button>
         <div id="progressBarCloud" class="progress-bar hidden">
           <div id="progressFillCloud" class="progress-fill" style="width: 0%"></div>
@@ -949,7 +949,7 @@
   let localProcessedHandle = null;
   let localBackupHandle = null;
 
-  // Status elements (общий лог для обоих режимов)
+  // Status elements (shared log for both modes)
   const statusEl = document.getElementById('status');
   const statusCard = document.getElementById('statusCard');
 
@@ -993,7 +993,7 @@
 	    const btn = togglePasswordBtn || document.getElementById('togglePasswordBtn');
 	    if (!btn) return;
 
-	    btn.setAttribute('aria-label', isHidden ? 'Скрыть пароль' : 'Показать пароль');
+	    btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
 	    btn.innerHTML = isHidden
 	      ? `
 	        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1010,7 +1010,7 @@
 	      `;
 	  }
 
-  // Обновление индикатора шагов (1–3)
+  // Update step indicator (1–3)
   function updateSteps(activeStep) {
     const steps = [
       document.getElementById('step1'),
@@ -1028,7 +1028,7 @@
     });
   }
 
-  // Короткое сообщение в статусе (для ошибок/инфо)
+  // Short status message (for errors/info)
   function showStatus(message, type = 'info') {
     if (!statusEl || !statusCard) return;
     statusCard.classList.remove('hidden');
@@ -1057,10 +1057,10 @@
     updateSteps(1);
 
     if (currentMode === 'local') {
-      document.getElementById('step1Label').textContent = 'Выбор папок';
+      document.getElementById('step1Label').textContent = 'Select Folders';
       document.getElementById('localFolderSelectors').classList.remove('hidden');
     } else {
-      document.getElementById('step1Label').textContent = 'Вход в MEGA';
+      document.getElementById('step1Label').textContent = 'MEGA Login';
       document.getElementById('cloudInterface').classList.remove('hidden');
     }
   }
@@ -1069,7 +1069,7 @@
   async function selectLocalFolder(type) {
     // Check if File System Access API is supported
     if (!('showDirectoryPicker' in window)) {
-      alert('❌ Ваш браузер не поддерживает File System Access API.\n\nИспользуйте Chrome или Edge для работы в локальном режиме.');
+      alert('❌ Your browser does not support the File System Access API.\n\nUse Chrome or Edge to work in local mode.');
       return;
     }
 
@@ -1097,7 +1097,7 @@
     } catch (err) {
       if (err.name !== 'AbortError') {
         console.error('Error selecting folder:', err);
-        alert('❌ Ошибка при выборе папки: ' + err.message);
+        alert('❌ Error selecting folder: ' + err.message);
       }
     }
   }
@@ -1114,12 +1114,12 @@
       countPDFFiles(localSourceHandle).then(count => {
         infoEl.classList.remove('hidden');
         infoEl.classList.add('success');
-        infoEl.textContent = `✓ Выбрано: найдено ${count} PDF ${count === 1 ? 'файл' : count < 5 ? 'файла' : 'файлов'}`;
+        infoEl.textContent = `✓ Selected: found ${count} PDF ${count === 1 ? 'file' : 'files'}`;
       });
     } else {
       infoEl.classList.remove('hidden');
       infoEl.classList.add('success');
-      infoEl.textContent = `✓ Выбрано: "${folderName}"`;
+      infoEl.textContent = `✓ Selected: "${folderName}"`;
     }
   }
 
@@ -1133,7 +1133,7 @@
     return count;
   }
 
-  // Получаем список PDF-файлов в исходной папке
+  // Get list of PDF files in source folder
   async function getLocalPdfFiles(dirHandle) {
     const files = [];
     for await (const entry of dirHandle.values()) {
@@ -1148,16 +1148,16 @@
     const allSelected = localSourceHandle && localProcessedHandle && localBackupHandle;
     document.getElementById('compressBtnLocal').disabled = !allSelected;
 
-    // Как только выбраны все три папки — считаем шаг 2 активным
+    // Once all three folders are selected, consider step 2 active
     if (allSelected) {
       updateSteps(2);
     }
   }
 
-  // Основная логика локального сжатия
+  // Main local compression logic
   async function compressLocal() {
     if (!localSourceHandle || !localProcessedHandle || !localBackupHandle) {
-      showStatus('Выберите три локальные папки перед началом сжатия.', 'error');
+      showStatus('Select three local folders before starting compression.', 'error');
       return;
     }
 
@@ -1165,13 +1165,13 @@
     try {
       pdfFiles = await getLocalPdfFiles(localSourceHandle);
     } catch (e) {
-      showStatus('Не удалось прочитать содержимое исходной папки. Проверьте доступ.', 'error');
+      showStatus('Failed to read source folder contents. Check access permissions.', 'error');
       console.error(e);
       return;
     }
 
     if (!pdfFiles || pdfFiles.length === 0) {
-      showStatus('В исходной папке нет PDF файлов.', 'error');
+      showStatus('No PDF files in source folder.', 'error');
       return;
     }
 
@@ -1195,7 +1195,7 @@
 
     for (let i = 0; i < total; i++) {
       const fileHandle = pdfFiles[i];
-      const fileName = fileHandle.name || 'Без имени.pdf';
+      const fileName = fileHandle.name || 'Unnamed.pdf';
       const progress = (((i + 1) / total) * 100).toFixed(0);
       progressFill.style.width = `${progress}%`;
 
@@ -1203,7 +1203,7 @@
         const file = await fileHandle.getFile();
         const originalSizeMB = (file.size / 1024 / 1024).toFixed(2);
 
-        statusEl.textContent = `⏳ Сжимаем (${i + 1}/${total}): ${fileName} (${originalSizeMB} МБ)...\n\n${resultLines.join('\n')}`;
+        statusEl.textContent = `⏳ Compressing (${i + 1}/${total}): ${fileName} (${originalSizeMB} MB)...\n\n${resultLines.join('\n')}`;
 
         const formData = new FormData();
         formData.append('file', file, fileName);
@@ -1232,16 +1232,16 @@
         const compressedSizeMB = (compressedBytes.length / 1024 / 1024).toFixed(2);
         const reduction = res.headers.get('X-Reduction-Percent') || '?';
 
-        statusEl.textContent = `⏳ Сохраняем сжатый файл (${i + 1}/${total}): ${fileName}...\n\n${resultLines.join('\n')}`;
+        statusEl.textContent = `⏳ Saving compressed file (${i + 1}/${total}): ${fileName}...\n\n${resultLines.join('\n')}`;
 
-        // Записываем сжатый файл в папку для сжатых
-        const compressedFileName = '[Сжато] ' + fileName;
+        // Write compressed file to processed folder
+        const compressedFileName = '[Compressed] ' + fileName;
         const processedFileHandle = await localProcessedHandle.getFileHandle(compressedFileName, { create: true });
         const processedWritable = await processedFileHandle.createWritable();
         await processedWritable.write(compressedBytes);
         await processedWritable.close();
 
-        // Копируем оригинал в папку бэкапа
+        // Copy original to backup folder
         let moveWarning = '';
         try {
           const backupFileHandle = await localBackupHandle.getFileHandle(fileName, { create: true });
@@ -1250,18 +1250,18 @@
           await backupWritable.write(originalBuffer);
           await backupWritable.close();
         } catch (copyErr) {
-          console.error('Ошибка копирования в бэкап:', copyErr);
-          moveWarning = ' ⚠️ НЕ скопирован в бэкап';
+          console.error('Error copying to backup:', copyErr);
+          moveWarning = ' ⚠️ NOT copied to backup';
           warnCount++;
         }
 
-        // Удаляем оригинал из исходной папки (если получилось скопировать)
+        // Delete original from source folder (if copy succeeded)
         if (!moveWarning) {
           try {
             await localSourceHandle.removeEntry(fileName);
           } catch (removeErr) {
-            console.error('Ошибка удаления оригинала:', removeErr);
-            moveWarning = ' ⚠️ НЕ удалён из исходной папки';
+            console.error('Error deleting original:', removeErr);
+            moveWarning = ' ⚠️ NOT deleted from source folder';
             warnCount++;
           }
         }
@@ -1270,21 +1270,21 @@
           okCount++;
         }
 
-        const line = `✅ ${fileName} — ${originalSizeMB} МБ → ${compressedSizeMB} МБ (−${reduction}%)${moveWarning}`;
+        const line = `✅ ${fileName} — ${originalSizeMB} MB → ${compressedSizeMB} MB (−${reduction}%)${moveWarning}`;
         resultLines.push(line);
       } catch (e) {
-        console.error('Ошибка локального сжатия:', e);
+        console.error('Local compression error:', e);
         errCount++;
         const firstLine = (e.message || String(e)).split('\n')[0];
         resultLines.push(`❌ ${fileName} — ${firstLine}`);
       }
 
-      statusEl.textContent = `Прогресс: ${i + 1}/${total}\n\n${resultLines.join('\n')}`;
+      statusEl.textContent = `Progress: ${i + 1}/${total}\n\n${resultLines.join('\n')}`;
       statusEl.scrollTop = statusEl.scrollHeight;
     }
 
     progressFill.style.width = '100%';
-    const summaryLine = `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🎉 Завершено! Всего: ${total} | Успешно: ${okCount} | Предупреждений: ${warnCount} | Ошибок: ${errCount}`;
+    const summaryLine = `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🎉 Complete! Total: ${total} | Success: ${okCount} | Warnings: ${warnCount} | Errors: ${errCount}`;
     statusEl.textContent = `${resultLines.join('\n')}${summaryLine}`;
 
     compressBtn.disabled = false;
@@ -1294,14 +1294,14 @@
         <polyline points="7 10 12 15 17 10"></polyline>
         <line x1="12" y1="15" x2="12" y2="3"></line>
       </svg>
-      Сжать ещё раз
+      Compress again
     `;
   }
 
-  // Cloud MEGA functions (placeholders)
+  // Cloud MEGA functions
 	  async function loginMega() {
 	    if (!emailInput || !passwordInput || !loginBtn) {
-	      alert('Не удалось найти элементы формы входа в MEGA на странице.');
+	      alert('Could not find MEGA login form elements on the page.');
 	      return;
 	    }
 
@@ -1309,20 +1309,20 @@
 	    const password = passwordInput.value.trim();
 
 	    if (!email || !password) {
-	      showStatus('Введите email и пароль от MEGA.', 'error');
+	      showStatus('Enter MEGA email and password.', 'error');
 	      return;
 	    }
 
 	    const originalBtnHtml = loginBtn.innerHTML;
 	    loginBtn.disabled = true;
-	    loginBtn.innerHTML = '<span class="spinner">⏳</span> Подключение...';
-	    showStatus('Подключение к MEGA...', 'info');
+	    loginBtn.innerHTML = '<span class="spinner">⏳</span> Connecting...';
+	    showStatus('Connecting to MEGA...', 'info');
 
 	    try {
-	      // Динамически подгружаем MEGA SDK (ESM) только при необходимости
+	      // Dynamically load MEGA SDK (ESM) only when needed
 	      const { Storage } = await import('https://unpkg.com/megajs/dist/main.browser-es.mjs');
 	      storage = await new Storage({ email, password }).ready;
-	      showStatus('Успешно подключились! Загружаем структуру папок...', 'success');
+	      showStatus('Successfully connected! Loading folder structure...', 'success');
 
 	      allCloudFolders = [];
 
@@ -1337,19 +1337,19 @@
 	        }
 	      }
 
-	      // Основной диск
+	      // Main drive
 	      if (storage.root) {
 	        allCloudFolders.push({ folder: storage.root, name: '📁 Cloud Drive', path: '/Cloud Drive' });
 	        collectFolders(storage.root, '/Cloud Drive');
 	      }
 
-	      // Входящие
+	      // Inbox
 	      if (storage.inbox && storage.inbox.children && storage.inbox.children.length > 0) {
-	        allCloudFolders.push({ folder: storage.inbox, name: '📥 Inbox (Входящие)', path: '/Inbox' });
+	        allCloudFolders.push({ folder: storage.inbox, name: '📥 Inbox', path: '/Inbox' });
 	        collectFolders(storage.inbox, '/Inbox');
 	      }
 
-	      // Расшаренные точки монтирования
+	      // Shared mount points
 	      if (storage.mounts && storage.mounts.length > 0) {
 	        storage.mounts.forEach(mount => {
 	          if (mount !== storage.root && mount !== storage.trash && mount !== storage.inbox) {
@@ -1357,7 +1357,7 @@
 	            const basePath = `/Shared/${mountName}`;
 	            allCloudFolders.push({
 	              folder: mount,
-	              name: `🔗 ${mountName} (Расшарено)`,
+	              name: `🔗 ${mountName} (Shared)`,
 	              path: basePath,
 	            });
 	            collectFolders(mount, basePath);
@@ -1365,7 +1365,7 @@
 	        });
 	      }
 
-	      // Заполняем выпадающие списки
+	      // Populate dropdown lists
 	      [sourceFolderList, processedFolderList, backupFolderList].forEach(list => {
 	        if (!list) return;
 	        list.innerHTML = '';
@@ -1377,19 +1377,19 @@
 	        });
 	      });
 
-	      // Переключаем интерфейс: скрываем форму логина, показываем выбор папок
+	      // Switch interface: hide login form, show folder selection
 	      if (loginForm) loginForm.classList.add('hidden');
 	      if (cloudFolderSelectors) cloudFolderSelectors.classList.remove('hidden');
 	      updateSteps(2);
 
-	      // Кнопка сжатия станет доступна после выбора трёх папок
+	      // Compress button will be enabled after selecting three folders
 	      if (compressBtnCloud) compressBtnCloud.disabled = true;
 
-	      showStatus(`Найдено ${allCloudFolders.length} папок. Выберите папки для работы.`, 'success');
+	      showStatus(`Found ${allCloudFolders.length} folders. Select folders to work with.`, 'success');
 	    } catch (error) {
-	      console.error('Ошибка входа в MEGA:', error);
+	      console.error('MEGA login error:', error);
 	      const msg = error && error.message ? error.message : String(error);
-	      showStatus(`Ошибка входа: ${msg}`, 'error');
+	      showStatus(`Login error: ${msg}`, 'error');
 	    } finally {
 	      loginBtn.disabled = false;
 	      loginBtn.innerHTML = originalBtnHtml;
@@ -1398,7 +1398,7 @@
 
 	  function selectCloudFolder(type) {
 	    if (!allCloudFolders.length) {
-	      showStatus('Сначала войдите в MEGA и дождитесь загрузки структуры папок.', 'error');
+	      showStatus('First log in to MEGA and wait for folder structure to load.', 'error');
 	      return;
 	    }
 
@@ -1410,14 +1410,14 @@
 	    if (type === 'source') {
 	      const index = parseIndex(sourceFolderList);
 	      if (Number.isNaN(index) || !allCloudFolders[index]) {
-	        showStatus('Не удалось определить исходную папку.', 'error');
+	        showStatus('Could not determine source folder.', 'error');
 	        return;
 	      }
 
 	      selectedCloudSourceFolder = allCloudFolders[index].folder;
 	      selectedCloudSourcePath = allCloudFolders[index].path;
 
-	      // Собираем список PDF-файлов в выбранной папке
+	      // Collect list of PDF files in selected folder
 	      cloudFiles = [];
 	      if (selectedCloudSourceFolder && selectedCloudSourceFolder.children) {
 	        for (const child of selectedCloudSourceFolder.children) {
@@ -1427,7 +1427,7 @@
 	        }
 	      }
 
-	      // Сбрасываем прошлый прогресс/лог
+	      // Reset previous progress/log
 	      if (statusEl && statusCard) {
 	        statusEl.textContent = '';
 	        statusCard.classList.add('hidden');
@@ -1439,15 +1439,15 @@
 
 	      if (cloudSourceInfo) {
 	        const count = cloudFiles.length;
-	        const word = count === 1 ? 'файл' : count < 5 ? 'файла' : 'файлов';
+	        const word = count === 1 ? 'file' : 'files';
 	        cloudSourceInfo.classList.remove('hidden');
 	        cloudSourceInfo.classList.add('success');
-	        cloudSourceInfo.textContent = `✓ Выбрано: "${selectedCloudSourcePath}" — найдено ${count} PDF ${word}`;
+	        cloudSourceInfo.textContent = `✓ Selected: "${selectedCloudSourcePath}" — found ${count} PDF ${word}`;
 	      }
 	    } else if (type === 'processed') {
 	      const index = parseIndex(processedFolderList);
 	      if (Number.isNaN(index) || !allCloudFolders[index]) {
-	        showStatus('Не удалось определить папку для сжатых файлов.', 'error');
+	        showStatus('Could not determine compressed files folder.', 'error');
 	        return;
 	      }
 
@@ -1457,12 +1457,12 @@
 	      if (cloudProcessedInfo) {
 	        cloudProcessedInfo.classList.remove('hidden');
 	        cloudProcessedInfo.classList.add('success');
-	        cloudProcessedInfo.textContent = `✓ Выбрано: "${selectedCloudProcessedPath}"`;
+	        cloudProcessedInfo.textContent = `✓ Selected: "${selectedCloudProcessedPath}"`;
 	      }
 	    } else if (type === 'backup') {
 	      const index = parseIndex(backupFolderList);
 	      if (Number.isNaN(index) || !allCloudFolders[index]) {
-	        showStatus('Не удалось определить папку бэкапа.', 'error');
+	        showStatus('Could not determine backup folder.', 'error');
 	        return;
 	      }
 
@@ -1472,11 +1472,11 @@
 	      if (cloudBackupInfo) {
 	        cloudBackupInfo.classList.remove('hidden');
 	        cloudBackupInfo.classList.add('success');
-	        cloudBackupInfo.textContent = `✓ Выбрано: "${selectedCloudBackupPath}"`;
+	        cloudBackupInfo.textContent = `✓ Selected: "${selectedCloudBackupPath}"`;
 	      }
 	    }
 
-	    // Активируем кнопку сжатия, когда выбраны все три папки
+	    // Enable compress button when all three folders are selected
 	    const ready = selectedCloudSourceFolder && selectedCloudProcessedFolder && selectedCloudBackupFolder;
 	    if (compressBtnCloud) {
 	      compressBtnCloud.disabled = !ready;
@@ -1485,12 +1485,12 @@
 
 	  async function compressCloud() {
 	    if (!storage) {
-	      showStatus('Сначала войдите в MEGA.', 'error');
+	      showStatus('First log in to MEGA.', 'error');
 	      return;
 	    }
 
-	    // На всякий случай берём выбранные значения из выпадающих списков,
-	    // если пользователь не нажал кнопку "Выбрать".
+	    // Just in case, get selected values from dropdown lists
+	    // if user didn't click "Select" button.
 	    const ensureFolderSelected = (current, listEl, assignPathCb) => {
 	      if (current || !listEl) return current;
 	      const idx = parseInt(listEl.value, 10);
@@ -1519,11 +1519,11 @@
 	    );
 
 	    if (!selectedCloudSourceFolder || !selectedCloudProcessedFolder || !selectedCloudBackupFolder) {
-	      showStatus('Выберите все три папки перед началом сжатия.', 'error');
+	      showStatus('Select all three folders before starting compression.', 'error');
 	      return;
 	    }
 
-	    // Если список файлов ещё не собран — соберём его сейчас
+	    // If file list hasn't been collected yet, collect it now
 	    if ((!cloudFiles || !cloudFiles.length) && selectedCloudSourceFolder && selectedCloudSourceFolder.children) {
 	      cloudFiles = [];
 	      for (const child of selectedCloudSourceFolder.children) {
@@ -1534,12 +1534,12 @@
 	    }
 
 	    if (!cloudFiles.length) {
-	      showStatus(`В папке "${selectedCloudSourcePath}" нет PDF файлов.`, 'error');
+	      showStatus(`No PDF files in folder "${selectedCloudSourcePath}".`, 'error');
 	      return;
 	    }
 
 	    if (!compressBtnCloud || !progressBarCloud || !progressFillCloud) {
-	      showStatus('Элементы управления облачным сжатием не найдены.', 'error');
+	      showStatus('Cloud compression controls not found.', 'error');
 	      return;
 	    }
 
@@ -1553,7 +1553,7 @@
 	    let warnCount = 0;
 	    let errCount = 0;
 
-	    // Сохраняем уже существующие строки результатов (если есть)
+	    // Save existing result lines (if any)
 	    const existingResults = statusEl && statusEl.textContent
 	      ? statusEl.textContent.split('\n').filter(line =>
 	          line.startsWith('✅') || line.startsWith('❌') || line.startsWith('⚠️'),
@@ -1561,35 +1561,35 @@
 	      : [];
 	    const resultLines = [...existingResults];
 
-	    // Используем тот же backend, что и локальный режим
+	    // Use the same backend as local mode
 	    const backendUrl = '/compress';
 
 	    for (let i = 0; i < total; i++) {
 	      const file = cloudFiles[i];
-	      const fileName = file.name || 'Без имени';
+	      const fileName = file.name || 'Unnamed';
 	      const progress = (((i + 1) / total) * 100).toFixed(0);
 	      progressFillCloud.style.width = `${progress}%`;
 
 	      try {
 	        if (statusEl) {
-	          statusEl.textContent = `⏳ Обрабатываем (${i + 1}/${total}): ${fileName}...\n\n${resultLines.join('\n')}`;
+	          statusEl.textContent = `⏳ Processing (${i + 1}/${total}): ${fileName}...\n\n${resultLines.join('\n')}`;
 	        }
 
 	        const arrayBuffer = await file.downloadBuffer();
 
 	        if (arrayBuffer.byteLength !== file.size) {
-	          throw new Error(`Ошибка загрузки: получено ${arrayBuffer.byteLength} байт вместо ${file.size} байт`);
+	          throw new Error(`Download error: received ${arrayBuffer.byteLength} bytes instead of ${file.size} bytes`);
 	        }
 
 	        if (arrayBuffer.byteLength < 1000) {
-	          throw new Error(`Файл слишком маленький: ${arrayBuffer.byteLength} байт`);
+	          throw new Error(`File too small: ${arrayBuffer.byteLength} bytes`);
 	        }
 
 	        const blob = new Blob([arrayBuffer], { type: 'application/pdf' });
 	        const originalSizeMB = (blob.size / 1024 / 1024).toFixed(2);
 
 	        if (statusEl) {
-	          statusEl.textContent = `⏳ Сжимаем (${i + 1}/${total}): ${fileName} (${originalSizeMB} МБ)...\n\n${resultLines.join('\n')}`;
+	          statusEl.textContent = `⏳ Compressing (${i + 1}/${total}): ${fileName} (${originalSizeMB} MB)...\n\n${resultLines.join('\n')}`;
 	        }
 
 	        const formData = new FormData();
@@ -1617,10 +1617,10 @@
 	        const reduction = res.headers.get('X-Reduction-Percent') || '?';
 
 	        if (statusEl) {
-	          statusEl.textContent = `⏳ Загружаем в MEGA (${i + 1}/${total}): ${fileName}...\n\n${resultLines.join('\n')}`;
+	          statusEl.textContent = `⏳ Uploading to MEGA (${i + 1}/${total}): ${fileName}...\n\n${resultLines.join('\n')}`;
 	        }
 
-	        const compressedFileName = '[Сжато] ' + fileName;
+	        const compressedFileName = '[Compressed] ' + fileName;
 	        await selectedCloudProcessedFolder.upload({
 	          name: compressedFileName,
 	          size: compressedBytes.length,
@@ -1630,8 +1630,8 @@
 	        try {
 	          await file.moveTo(selectedCloudBackupFolder);
 	        } catch (moveErr) {
-	          console.error('Ошибка перемещения в бэкап:', moveErr);
-	          moveWarning = ' ⚠️ НЕ перемещён в бэкап';
+	          console.error('Error moving to backup:', moveErr);
+	          moveWarning = ' ⚠️ NOT moved to backup';
 	          warnCount++;
 	        }
 
@@ -1639,29 +1639,29 @@
 	          okCount++;
 	        }
 
-	        const line = `✅ ${fileName} — ${originalSizeMB} МБ → ${compressedSizeMB} МБ (−${reduction}%)${moveWarning}`;
+	        const line = `✅ ${fileName} — ${originalSizeMB} MB → ${compressedSizeMB} MB (−${reduction}%)${moveWarning}`;
 	        resultLines.push(line);
 	      } catch (e) {
-	        console.error('Ошибка при сжатии в MEGA:', e);
+	        console.error('MEGA compression error:', e);
 	        errCount++;
 	        const firstLine = (e.message || String(e)).split('\n')[0];
 	        resultLines.push(`❌ ${fileName} — ${firstLine}`);
 	      }
 
 	      if (statusEl) {
-	        statusEl.textContent = `Прогресс: ${i + 1}/${total}\n\n${resultLines.join('\n')}`;
+	        statusEl.textContent = `Progress: ${i + 1}/${total}\n\n${resultLines.join('\n')}`;
 	        statusEl.scrollTop = statusEl.scrollHeight;
 	      }
 	    }
 
 	    progressFillCloud.style.width = '100%';
-	    const summaryLine = `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🎉 Завершено! Всего: ${total} | Успешно: ${okCount} | Предупреждений: ${warnCount} | Ошибок: ${errCount}`;
+	    const summaryLine = `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🎉 Complete! Total: ${total} | Success: ${okCount} | Warnings: ${warnCount} | Errors: ${errCount}`;
 	    if (statusEl) {
 	      statusEl.textContent = `${resultLines.join('\n')}${summaryLine}`;
 	      statusEl.scrollTop = statusEl.scrollHeight;
 	    }
 
-	    // Готовы к новому запуску без переразлогина
+	    // Ready for new run without re-login
 	    cloudFiles = [];
 	    compressBtnCloud.disabled = false;
 	    compressBtnCloud.innerHTML = `
@@ -1670,7 +1670,7 @@
 	        <polyline points="7 10 12 15 17 10"></polyline>
 	        <line x1="12" y1="15" x2="12" y2="3"></line>
 	      </svg>
-	      Сжать ещё раз
+	      Compress again
 	    `;
 	  }
 
@@ -1688,11 +1688,11 @@
     localBackupHandle = null;
 
     // Reset local folder displays
-    document.getElementById('localSourcePath').textContent = 'Нажмите "Выбрать" для выбора папки';
+    document.getElementById('localSourcePath').textContent = 'Click "Select" to choose a folder';
     document.getElementById('localSourcePath').classList.remove('selected');
-    document.getElementById('localProcessedPath').textContent = 'Нажмите "Выбрать" для выбора папки';
+    document.getElementById('localProcessedPath').textContent = 'Click "Select" to choose a folder';
     document.getElementById('localProcessedPath').classList.remove('selected');
-    document.getElementById('localBackupPath').textContent = 'Нажмите "Выбрать" для выбора папки';
+    document.getElementById('localBackupPath').textContent = 'Click "Select" to choose a folder';
     document.getElementById('localBackupPath').classList.remove('selected');
 
     // Hide info blocks

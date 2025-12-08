@@ -1,4 +1,4 @@
-# Секретные ключи (ВАЖНО!)
+# Secret keys (IMPORTANT!)
 .env
 backend/.env
 
@@ -14,7 +14,7 @@ __pycache__/
 dist/
 build/
 
-# Виртуальное окружение
+# Virtual environment
 venv/
 env/
 ENV/
@@ -32,10 +32,10 @@ ENV/
 Thumbs.db
 desktop.ini
 
-# Логи
+# Logs
 *.log
 
-# Временные файлы
+# Temporary files
 *.tmp
 *.temp
 .cache/
